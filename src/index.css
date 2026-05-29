@@ -67,15 +67,15 @@
     --shadow-card: 0 1px 3px 0 hsl(152 30% 15% / 0.04), 0 1px 2px -1px hsl(152 30% 15% / 0.04);
     --shadow-card-hover: 0 4px 12px -2px hsl(152 30% 15% / 0.08);
 
-    /* Sidebar (mantido do shadcn) */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Sidebar — identidade Fazenda Digital */
+    --sidebar-background: 152 56% 15%;          /* #1B4332 */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 44 70% 47%;              /* gold */
+    --sidebar-primary-foreground: 152 56% 12%;
+    --sidebar-accent: 150 41% 22%;              /* hover sutil */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 150 30% 22%;
+    --sidebar-ring: 44 70% 47%;
   }
 
   .dark {

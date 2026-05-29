@@ -1,5 +1,5 @@
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,6 +8,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import FeatureRouteGuard from "@/components/FeatureRouteGuard";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import OfflineBadge from "@/components/OfflineBadge";
+import AppLayout from "@/components/AppLayout";
 import { useAutoBackup } from "@/lib/local-backup";
 import { useTactileFeedback } from "@/hooks/useTactileFeedback";
 import { useSincronizarNotificacoes } from "@/hooks/useSincronizarNotificacoes";
@@ -88,16 +89,21 @@ const P = (el: JSX.Element) => (
   </ProtectedRoute>
 );
 
+const PUBLIC_PATHS = ["/auth", "/auth/callback", "/reset-password", "/splash"];
+
 function AppShell({ children }: { children: React.ReactNode }) {
   useAutoBackup();
   useTactileFeedback();
   useSincronizarNotificacoes();
   const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
+  const isPublic = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
+  const showLayout = isAuthenticated && !isPublic;
+
   return (
     <>
-      {children}
+      {showLayout ? <AppLayout>{children}</AppLayout> : children}
       {isAuthenticated && <OfflineBadge />}
-      
     </>
   );
 }
