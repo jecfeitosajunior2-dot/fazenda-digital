@@ -1,0 +1,1 @@
+ALTER TABLE public.produtos_sanitarios ADD COLUMN IF NOT EXISTS data_compra date;

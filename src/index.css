@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fazenda Digital — Design System
+   Paleta extraída do app original (auth.tsx / index.tsx)
+   Todas as cores em HSL.
+*/
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 210 17% 98%;          /* #F8F9FA */
+    --foreground: 210 11% 15%;          /* #212529 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+
+    /* Brand — verde fazenda */
+    --primary: 152 56% 15%;             /* #1B4332 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 150 41% 30%;       /* #2D6A4F */
+    --secondary-brand: 151 39% 41%;     /* #40916C */
+
+    /* Acentos */
+    --gold: 44 70% 47%;                 /* #C9A227 */
+    --accent-warm: 30 50% 65%;          /* #D4A574 */
+
+    /* Estados */
+    --success: 150 41% 30%;             /* #2D6A4F */
+    --warning: 41 75% 66%;              /* #E9C46A */
+    --danger: 354 78% 57%;              /* #E63946 */
+    --info: 206 38% 44%;                /* #457B9D */
+    --destructive: 354 78% 57%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Neutros */
+    --secondary: 210 14% 92%;           /* #E9ECEF lightGray */
+    --secondary-foreground: 210 11% 15%;
+    --muted: 210 14% 92%;
+    --muted-foreground: 208 7% 46%;     /* #6C757D gray */
+    --accent: 210 14% 92%;
+    --accent-foreground: 210 11% 15%;
+
+    --border: 210 14% 89%;              /* #DEE2E6 */
+    --input: 210 14% 89%;
+    --ring: 152 56% 15%;
+
+    --radius: 0.75rem;
+
+    /* Pastel chip backgrounds (ícones grandes em cards) */
+    --chip-success: 145 50% 92%;        /* verde claro pastel */
+    --chip-danger: 354 78% 95%;         /* rosa claro pastel */
+    --chip-gold: 44 70% 92%;            /* dourado claro pastel */
+    --chip-info: 206 60% 93%;           /* azul claro pastel */
+    --chip-warm: 30 60% 93%;            /* bege pastel */
+
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--primary-light)), hsl(var(--secondary-brand)));
+    --gradient-gold: linear-gradient(135deg, hsl(44 70% 55%), hsl(30 60% 60%));
+
+    /* Sombras suaves */
+    --shadow-card: 0 1px 3px 0 hsl(152 30% 15% / 0.04), 0 1px 2px -1px hsl(152 30% 15% / 0.04);
+    --shadow-card-hover: 0 4px 12px -2px hsl(152 30% 15% / 0.08);
+
+    /* Sidebar (mantido do shadcn) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 152 30% 8%;
+    --foreground: 0 0% 98%;
+    --card: 152 30% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 152 30% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 150 41% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 20% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 152 20% 18%;
+    --muted-foreground: 210 14% 70%;
+    --accent: 152 20% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 354 78% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 152 20% 20%;
+    --input: 152 20% 20%;
+    --ring: 150 41% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .font-brand {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: 0.03em;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply w-full h-11 px-4 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30;
+  }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neonPulse {
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 10px hsl(45 95% 60% / 0.35)); }
+  50%      { opacity: 1;    filter: drop-shadow(0 0 18px hsl(45 95% 60% / 0.7)); }
+}
+@keyframes liveBlink {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+@keyframes shineSweep {
+  0%   { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(220%)  skewX(-12deg); }
+}
+
+.hero-fade-up   { animation: fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) both; will-change: transform, opacity; }
+.neon-pulse     { animation: neonPulse 3.2s ease-in-out infinite; }
+.live-dot       { animation: liveBlink 1.6s ease-in-out infinite; }
+
+.stat-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease; will-change: transform; }
+.stat-card .stat-shine {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.stat-card .stat-shine::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-120%) skewX(-12deg);
+}
+.stat-card:hover .stat-shine { opacity: 1; }
+.stat-card:hover .stat-shine::before { animation: shineSweep 1.1s ease-out forwards; }
+.stat-card .stat-icon { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+.stat-card:hover .stat-icon { transform: translateY(-2px) scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up, .neon-pulse, .live-dot,
+  .stat-card, .stat-card .stat-icon, .stat-card .stat-shine::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* === Tema neon (Dashboard) ===================================== */
+.neon-surface {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 0% 0%, hsl(160 70% 14% / 0.95) 0%, transparent 60%),
+    linear-gradient(140deg, hsl(155 65% 9%) 0%, hsl(160 60% 12%) 55%, hsl(165 55% 15%) 100%);
+  border: 1px solid hsl(155 95% 55% / 0.22);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.08),
+    0 0 0 1px hsl(155 95% 55% / 0.06),
+    0 14px 32px -18px hsl(155 95% 55% / 0.45),
+    0 6px 18px -10px hsl(155 80% 5% / 0.55);
+  color: hsl(150 25% 92%);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+.neon-surface::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+  background-image:
+    linear-gradient(hsl(155 90% 70%) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(155 90% 70%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at top right, black 0%, transparent 70%);
+          mask-image: radial-gradient(ellipse at top right, black 0%, transparent 70%);
+}
+.neon-surface::after {
+  content: ""; position: absolute; top: 0; left: 1.5rem; right: 1.5rem; height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(155 95% 55% / 0.6), transparent);
+}
+.neon-surface.gold {
+  border-color: hsl(45 100% 60% / 0.28);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.08),
+    0 0 0 1px hsl(45 100% 60% / 0.08),
+    0 14px 32px -18px hsl(45 100% 60% / 0.5),
+    0 6px 18px -10px hsl(155 80% 5% / 0.55);
+}
+.neon-surface.gold::after {
+  background: linear-gradient(90deg, transparent, hsl(45 100% 60% / 0.7), transparent);
+}
+.neon-surface.danger {
+  border-color: hsl(0 80% 60% / 0.28);
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.08),
+    0 0 0 1px hsl(0 80% 60% / 0.08),
+    0 14px 32px -18px hsl(0 80% 60% / 0.5),
+    0 6px 18px -10px hsl(155 80% 5% / 0.55);
+}
+.neon-surface.danger::after {
+  background: linear-gradient(90deg, transparent, hsl(0 80% 60% / 0.7), transparent);
+}
+.neon-hover:hover { transform: translateY(-2px); }
+
+.neon-chip {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, hsl(155 95% 55% / 0.22) 0%, hsl(155 95% 55% / 0.06) 100%);
+  border: 1px solid hsl(155 95% 55% / 0.45);
+  color: hsl(155 90% 75%);
+  box-shadow: inset 0 0 10px hsl(155 95% 55% / 0.25), 0 0 14px hsl(155 95% 55% / 0.3);
+}
+.neon-chip.gold {
+  background: linear-gradient(135deg, hsl(45 100% 60% / 0.22) 0%, hsl(45 100% 60% / 0.06) 100%);
+  border-color: hsl(45 100% 60% / 0.5);
+  color: hsl(45 100% 75%);
+  box-shadow: inset 0 0 10px hsl(45 100% 60% / 0.25), 0 0 14px hsl(45 100% 60% / 0.3);
+}
+.neon-chip.danger {
+  background: linear-gradient(135deg, hsl(0 80% 60% / 0.22) 0%, hsl(0 80% 60% / 0.06) 100%);
+  border-color: hsl(0 80% 60% / 0.5);
+  color: hsl(0 90% 78%);
+  box-shadow: inset 0 0 10px hsl(0 80% 60% / 0.25), 0 0 14px hsl(0 80% 60% / 0.3);
+}
+
+.neon-text-emerald {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, hsl(155 90% 80%) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 12px hsl(155 95% 55% / 0.4));
+}
+.neon-text-gold {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, hsl(45 100% 78%) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 12px hsl(45 100% 60% / 0.45));
+}
+.neon-text-danger {
+  background-image: linear-gradient(135deg, #FFFFFF 0%, hsl(0 90% 78%) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 12px hsl(0 90% 60% / 0.45));
+}
+
+.neon-section-title {
+  color: hsl(155 50% 70%) !important;
+  letter-spacing: 0.18em;
+}
+.neon-section-title > span:first-child { color: hsl(155 95% 65%); filter: drop-shadow(0 0 8px hsl(155 95% 55% / 0.55)); }
+
+.neon-page-bg {
+  background:
+    radial-gradient(60% 50% at 0% 0%, hsl(160 70% 10%) 0%, transparent 60%),
+    radial-gradient(60% 50% at 100% 0%, hsl(168 80% 12%) 0%, transparent 55%),
+    radial-gradient(40% 30% at 100% 100%, hsl(45 95% 55% / 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, hsl(155 60% 5%) 0%, hsl(158 55% 7%) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-surface, .neon-hover { transition: none !important; }
+  .neon-hover:hover { transform: none !important; }
+  .tactile-ripple { display: none !important; }
+}
+
+/* ============================================================
+   Feedback tátil — ripple + estado pressed (global)
+   Aplicado via useTactileFeedback (pointerdown listener).
+   ============================================================ */
+.tactile-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, hsl(0 0% 100% / 0.45) 0%, hsl(0 0% 100% / 0.18) 40%, transparent 70%);
+  transform: scale(0);
+  opacity: 0.9;
+  animation: tactile-ripple 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+@keyframes tactile-ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Garante touch target mínimo 48x48 e suprime tap highlight nativo */
+button, [role="button"], a[href], [data-tactile] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Estado de press global — escala suave (160ms) sem layout shift */
+[data-pressed="true"] {
+  transform: scale(0.97);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pressed="true"] { transform: none; }
+}
+
