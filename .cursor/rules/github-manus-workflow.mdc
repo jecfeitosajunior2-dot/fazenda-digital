@@ -1,0 +1,40 @@
+---
+description: Fluxo Cursor → GitHub → Manus para customização e publicação
+alwaysApply: true
+---
+
+# Fazenda Digital — Cursor, GitHub e Manus
+
+## Papéis
+- **Cursor (aqui):** customiza código, testa localmente, commit + push
+- **GitHub:** fonte de verdade — `https://github.com/jecfeitosajunior2-dot/fazenda-digital`
+- **Manus:** publica em produção — `https://agrogestor-pysonedb.manus.space`
+
+## Estrutura local (este repo)
+```
+/Users/eduardo/fazenda-digital/
+├── src/pages/          ← páginas
+├── src/components/     ← componentes (shadcn/ui em ui/)
+├── src/lib/            ← utilitários
+├── src/index.css       ← CSS variables da marca
+└── src/App.tsx         ← rotas e layout
+```
+
+## Fluxo ao terminar uma mudança
+1. Validar: `npx tsc --noEmit` e testar no dev server (`npm run dev`)
+2. Commit com mensagem clara (`feat:`, `fix:`, `refactor:`)
+3. Push: `git push origin main`
+4. Avisar o usuário para **Publicar no Manus** (deploy não é automático pelo Cursor)
+
+## Padrões visuais
+- Verde primário: `#1B4332` | Secundário: `#2D6A4F` | Dourado: `#C9A227`
+- Fonte: Manrope | Preferir shadcn/ui e CSS variables de `src/index.css`
+- Sempre responsivo (mobile-first; sidebar só no desktop)
+
+## O que NÃO fazer
+- Não usar `git reset --hard` sem pedido explícito
+- Não commitar `.env` ou credenciais
+- Não assumir que push publica no Manus — o usuário clica "Publicar" no dashboard
+
+## Commits
+Só commitar quando o usuário pedir. Ao pedir "publicar no Manus", fazer commit + push e lembrar de publicar no dashboard.
